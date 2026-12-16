@@ -37,6 +37,9 @@ export default function BoxLabel({
   gramPerPack = 0,
   kgUnit,
 }: Props) {
+  // Hàng kg: KLT theo số g và quy cách nhập ở form
+  const kltWeight = isKg && gramPerPack > 0 ? gramPerPack : netWeight;
+  const kltUnit = isKg ? kgUnit || packType : packType;
   const productBarcodeRef = useRef<SVGSVGElement | null>(null);
   useEffect(() => {
     if (productBarcodeRef.current && barcodeProduct) {
@@ -128,8 +131,8 @@ export default function BoxLabel({
                 KLT:
               </span>
               <span className='font-bold text-[#111827] text-sm ml-1'>
-                {netWeight >= 1000 ? netWeight / 1000 : netWeight}
-                {netWeight >= 1000 ? 'Kg' : 'g'}/{packType}
+                {kltWeight >= 1000 ? kltWeight / 1000 : kltWeight}
+                {kltWeight >= 1000 ? 'Kg' : 'g'}/{kltUnit}
               </span>
             </div>
             <div className='text-right'>
