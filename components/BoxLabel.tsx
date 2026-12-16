@@ -13,7 +13,14 @@ type Props = {
   netWeight: number;
   packType: string;
   isHN?: boolean;
+  isKg?: boolean;
+  gramPerPack?: number;
+  kgUnit?: string;
 };
+
+// 7200 g -> "7,2"
+const formatKg = (grams: number) =>
+  (grams / 1000).toLocaleString('vi-VN', {maximumFractionDigits: 2});
 export default function BoxLabel({
   name,
   code,
@@ -26,6 +33,9 @@ export default function BoxLabel({
   netWeight,
   packType,
   isHN,
+  isKg,
+  gramPerPack = 0,
+  kgUnit,
 }: Props) {
   const productBarcodeRef = useRef<SVGSVGElement | null>(null);
   useEffect(() => {
@@ -127,7 +137,18 @@ export default function BoxLabel({
                 Số lượng:
               </span>
               <span className='font-bold text-[#111827] text-[24px] ml-1'>
-                {qty} {packType}
+                {isKg ? (
+                  <>
+                    {formatKg(qty * gramPerPack)}kg{' '}
+                    <span className='text-sm'>
+                      ({qty} {kgUnit || packType})
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {qty} {packType}
+                  </>
+                )}
               </span>
             </div>
           </div>
