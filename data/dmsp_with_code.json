@@ -6670,7 +6670,7 @@
   },
   {
     "id": "MKTSC100-ZN120-X",
-    "name": "Mix Kỷ tử - Sachi Gói 100g(X)",
+    "name": "Mix Kỷ tử - Sachi gói 100g(X)",
     "code": "MKTSC100-ZN120-X",
     "barcodeProduct": null,
     "defaultQty": 24.0,
@@ -6679,7 +6679,7 @@
   },
   {
     "id": "HDN100-ZN120-X",
-    "name": "Điều nướng Gói 100g(X)",
+    "name": "Điều nướng gói 100g(X)",
     "code": "HDN100-ZN120-X",
     "barcodeProduct": null,
     "defaultQty": 24.0,
@@ -6688,7 +6688,7 @@
   },
   {
     "id": "HDRMVL100-ZN120-X",
-    "name": "Hạt điều rang muối hộp 100g ",
+    "name": "Điều lụa gói 100g(X)",
     "code": "HDRMVL100-ZN120-X",
     "barcodeProduct": "8935292206828",
     "defaultQty": 23.0,
@@ -6697,7 +6697,7 @@
   },
   {
     "id": "XSD250-T1493-X",
-    "name": "Xoài hộp 250g(X)(T1493)",
+    "name": "Xoài sấy dẻo Nutty (Hộp 250g(X)(T1493))",
     "code": "XSD250-T1493-X",
     "barcodeProduct": null,
     "defaultQty": 18,
@@ -6706,11 +6706,29 @@
   },
   {
     "id": "MK250-T1493-X",
-    "name": "Mơ hộp 250g(X)(T1493)",
+    "name": "Mơ khô Nutty (Hộp 250g(X)(T1493))",
     "code": "MK250-T1493-X",
     "barcodeProduct": null,
     "defaultQty": 18,
     "netWeight": 250,
     "packType": "Hộp"
+  },
+  {
+    "id": "NV250-T1493-X",
+    "name": "Nho vàng Nutty (Hộp 250g(X)(T1493))",
+    "code": "NV250-T1493-X",
+    "barcodeProduct": null,
+    "defaultQty": 18,
+    "netWeight": 250,
+    "packType": "Hộp"
+  },
+  {
+    "id": "DCRM-KG-X(MB)",
+    "name": "HẠT DẺ CƯỜI RANG MUỐI (X)(KG)",
+    "code": "DCRM-KG-X(MB)",
+    "barcodeProduct": null,
+    "defaultQty": 24,
+    "netWeight": 1000,
+    "packType": "Gói"
   }
 ]

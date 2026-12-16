@@ -22,6 +22,9 @@ export default function PrintForm() {
     netWeight: 0,
     packType: '',
     isHN: false,
+    isKg: false,
+    gramPerPack: 0,
+    kgUnit: '',
   });
   // Filter products based on search query
   const filteredProducts = products.filter(
@@ -42,6 +45,7 @@ export default function PrintForm() {
       qty: product.defaultQty,
       netWeight: product.netWeight,
       packType: product.packType,
+      kgUnit: product.packType,
     });
   };
 
@@ -105,7 +109,8 @@ export default function PrintForm() {
     data.lot &&
     validateLot(data.lot) &&
     data.qty > 0 &&
-    data.hsd;
+    data.hsd &&
+    (!data.isKg || (data.gramPerPack > 0 && !!data.kgUnit));
 
   const handleDownloadPdf = async () => {
     const element = document.querySelector('.print-area-box') as HTMLElement;
@@ -139,6 +144,40 @@ export default function PrintForm() {
         <h2 className='text-xl font-bold text-gray-900 mb-2 text-center'>
           In Tem Thùng
         </h2>
+        {/* Chọn loại hàng */}
+        <div>
+          <div className='grid grid-cols-2 rounded-md bg-gray-100 p-1'>
+            {[
+              {isKg: false, label: 'Hàng thường'},
+              {isKg: true, label: 'Hàng kg'},
+            ].map((tab) => (
+              <button
+                key={tab.label}
+                type='button'
+                onClick={() =>
+                  setData({
+                    ...data,
+                    isKg: tab.isKg,
+                    gramPerPack: 0,
+                    kgUnit: data.packType,
+                  })
+                }
+                className={`rounded py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                  data.isKg === tab.isKg
+                    ? 'bg-white text-blue-700 shadow-sm'
+                    : 'text-gray-500 hover:text-gray-800'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <p className='text-xs text-gray-600 mt-2'>
+            {data.isKg
+              ? 'Tem ghi số lượng theo tổng kg, VD: Số lượng: 7,2kg (24 gói).'
+              : 'Tem ghi số lượng theo số gói, VD: Số lượng: 24 gói.'}
+          </p>
+        </div>
         {/* Tìm kiếm sản phẩm */}
 
         <div className='relative'>
@@ -257,6 +296,71 @@ export default function PrintForm() {
           />
         </div>
 
+        {/* Quy cách – chỉ cho Hàng kg */}
+        {data.isKg && (
+          <div>
+            <label className='text-black font-medium mb-1 block'>
+              Quy cách <span className='text-red-500'>*</span>
+            </label>
+            <div className='grid grid-cols-2 gap-2'>
+              {['Gói', 'Hộp'].map((unit) => (
+                <button
+                  key={unit}
+                  type='button'
+                  onClick={() => setData({...data, kgUnit: unit})}
+                  className={`rounded-sm border py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    data.kgUnit === unit
+                      ? 'border-blue-600 bg-blue-50 text-blue-700'
+                      : 'border-gray-300 text-gray-600 hover:border-gray-400'
+                  }`}
+                >
+                  {unit}
+                </button>
+              ))}
+            </div>
+            <p className='text-gray-500 text-xs mt-1'>
+              Tem ghi trong ngoặc theo quy cách này, VD: 7,2kg (24{' '}
+              {data.kgUnit || 'Gói'}).
+            </p>
+          </div>
+        )}
+
+        {/* Số g mỗi gói – chỉ cho Hàng kg */}
+        {data.isKg && (
+          <div>
+            <label className='text-black font-medium mb-1 block'>
+              Số g/{data.kgUnit || 'gói'}{' '}
+              <span className='text-red-500'>*</span>
+            </label>
+            <input
+              className='w-full text-black border p-2 rounded-sm focus:outline-none focus:ring-2 focus:ring-gray-400'
+              type='number'
+              placeholder='VD: 300'
+              value={data.gramPerPack || ''}
+              onChange={(e) => setData({...data, gramPerPack: +e.target.value})}
+              min='0'
+              step='any'
+            />
+            {data.qty > 0 && data.gramPerPack > 0 ? (
+              <p className='text-green-600 text-xs mt-1'>
+                Tổng: {data.qty} × {data.gramPerPack}g ={' '}
+                {((data.qty * data.gramPerPack) / 1000).toLocaleString(
+                  'vi-VN',
+                  {
+                    maximumFractionDigits: 2,
+                  },
+                )}
+                kg
+              </p>
+            ) : (
+              <p className='text-gray-500 text-xs mt-1'>
+                Nhập khối lượng 1 {data.kgUnit || 'gói'} (gram), dùng cho KLT và
+                tổng kg.
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Số lô */}
         <div>
           <label className='text-black font-medium mb-1 block'>
@@ -355,6 +459,36 @@ export default function PrintForm() {
           >
             IN TEM
           </button>
+        </div>
+
+        {/* Hướng dẫn */}
+        <div className='rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-gray-700'>
+          <p className='font-semibold text-blue-800 mb-1'>
+            Hướng dẫn – {data.isKg ? 'Hàng kg' : 'Hàng thường'}
+          </p>
+          <ol className='list-decimal pl-5 space-y-0.5'>
+            <li>Tìm và chọn sản phẩm.</li>
+            <li>Nhập SL/Thùng (số gói/hộp trong thùng).</li>
+            {data.isKg && (
+              <>
+                <li>
+                  Chọn quy cách Gói hoặc Hộp (tự chọn theo sản phẩm, có thể
+                  đổi).
+                </li>
+                <li>
+                  Nhập Số g: khối lượng 1 gói/hộp tính bằng gram (VD: 300). Tem
+                  in KLT theo số này.
+                </li>
+              </>
+            )}
+            <li>Nhập số lô (6 ký tự: 5 số + 1 chữ) và ngày hết hạn.</li>
+            <li>Bấm Tải PDF hoặc IN TEM.</li>
+          </ol>
+          <p className='mt-2 text-xs text-gray-600'>
+            {data.isKg
+              ? 'Tổng kg = SL/Thùng × Số g/gói ÷ 1000. VD: 24 × 300g → Số lượng: 7,2kg (24 gói).'
+              : 'Tem ghi: Số lượng: 24 gói. Hàng bán theo kg thì chọn tab "Hàng kg".'}
+          </p>
         </div>
       </div>
 
