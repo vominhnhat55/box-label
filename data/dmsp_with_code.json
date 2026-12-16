@@ -6667,5 +6667,14 @@
     "defaultQty": 10,
     "netWeight": 250,
     "packType": "Gói"
+  },
+  {
+    "id": "DCRM-KG-X(MB)",
+    "name": "HẠT DẺ CƯỜI RANG MUỐI (X)(KG)",
+    "code": "DCRM-KG-X(MB)",
+    "barcodeProduct": null,
+    "defaultQty": 24,
+    "netWeight": 1000,
+    "packType": "Gói"
   }
 ]
