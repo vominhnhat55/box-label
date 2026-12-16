@@ -354,7 +354,8 @@ export default function PrintForm() {
               </p>
             ) : (
               <p className='text-gray-500 text-xs mt-1'>
-                Nhập khối lượng 1 {data.kgUnit || 'gói'} (gram) để tính tổng kg.
+                Nhập khối lượng 1 {data.kgUnit || 'gói'} (gram), dùng cho KLT và
+                tổng kg.
               </p>
             )}
           </div>
@@ -475,7 +476,8 @@ export default function PrintForm() {
                   đổi).
                 </li>
                 <li>
-                  Nhập Số g: khối lượng 1 gói/hộp tính bằng gram (VD: 300).
+                  Nhập Số g: khối lượng 1 gói/hộp tính bằng gram (VD: 300). Tem
+                  in KLT theo số này.
                 </li>
               </>
             )}
