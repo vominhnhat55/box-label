@@ -6730,5 +6730,14 @@
     "defaultQty": 24,
     "netWeight": 1000,
     "packType": "Gói"
+  },
+  {
+    "id": "SCLSEMC150-250D-C",
+    "name": "Socola sữa espresso bọc mắc ca Hộp 150g",
+    "code": "SCLSEMC150-250D-C",
+    "barcodeProduct": "8935292208396",
+    "defaultQty": 24,
+    "netWeight": 150,
+    "packType": "Hộp"
   }
 ]
